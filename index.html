@@ -45,6 +45,8 @@ nav button[aria-selected=true]{background:var(--k);color:var(--y)}
 #task{left:12px;top:12px;width:min(320px,46vw)}#task h3{font-size:21px;color:var(--y)}#task p{margin:3px 0 7px;font-size:14.5px;line-height:1.3}.bar{height:9px;background:#3a4247;border-radius:3px;overflow:hidden}.bar i{display:block;height:100%;background:var(--g);width:0}
 #task small{display:flex;justify-content:space-between;font-size:13px;margin-bottom:3px;color:#cdd6db}
 #trec{margin-top:9px;width:100%;border:0;border-radius:5px;background:var(--y);color:var(--k);font-weight:700;font-size:15px;min-height:40px;padding:4px 10px;line-height:1.2}
+#tip{left:50%;top:12px;transform:translateX(-50%);width:min(430px,40vw);background:#fffbe0;color:var(--k);border:3px solid var(--k);border-radius:7px;padding:9px 12px;display:flex;gap:10px;align-items:center;font-weight:600;line-height:1.3}#tip p{margin:0;flex:1}#tip button{border:0;background:var(--k);color:var(--y);border-radius:4px;min-height:36px;padding:0 10px;font-weight:700;flex:none}
+#vlist{right:12px;top:224px;display:flex;flex-direction:column;gap:5px;align-items:flex-end}#vlist span{background:var(--d);border-radius:5px;padding:4px 10px;font-weight:600;font-size:14px;border-right:5px solid #66747c}#vlist span.on{border-color:var(--g)}#vlist span.sp{background:var(--g);color:#0c1a10;border-color:#fff}#mic.sp{background:var(--g)!important;color:#0c1a10!important}
 #top{right:12px;top:12px;display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end;max-width:44vw}#top button,.tb{background:var(--d);border:0;color:#fff;border-radius:7px;min-height:44px;padding:0 13px;font-weight:600;font-size:15px}#top button:hover{background:#000}#top button.on{background:var(--y);color:var(--k)}
 #map{right:12px;top:66px;width:150px;height:150px;border-radius:8px;border:3px solid var(--d)}
 #dash{right:12px;bottom:12px;display:flex;gap:16px;align-items:center;white-space:nowrap;padding:8px 16px}#dash b{font:700 20px/1 "Barlow Condensed",Arial;display:block}#dash span{font-size:13px;color:#b9c5cb}#dash h3{font-size:19px;color:var(--y);max-width:170px;white-space:normal;flex:none}
@@ -59,7 +61,9 @@ nav button[aria-selected=true]{background:var(--k);color:var(--y)}
 #ends{position:fixed;inset:0;display:grid;place-items:center;background:rgba(10,12,13,.55);padding:14px}#ends .tab{max-width:460px;width:100%;flex:none;max-height:96vh}#ends .in{padding:28px 30px;overflow:auto;touch-action:pan-y}#ends h2{font-size:38px;margin-bottom:4px}.stars{display:flex;gap:8px;margin:12px 0}.stars svg{width:56px;height:56px}
 #load{position:fixed;inset:0;background:var(--y);display:grid;place-content:center;text-align:center;z-index:50}#load h1{font-size:clamp(44px,10vw,84px)}#load p{font-weight:600;margin:6px}#load .bar{background:#c9a700;height:12px;margin-top:14px}#load .bar i{background:var(--k);transition:width .2s}
 @media (max-width:820px) and (orientation:portrait){#dash{top:auto!important;bottom:calc(30px + clamp(118px,25vmin,170px) + 26px)!important;max-width:96vw;overflow:hidden}#task{width:58vw}#top{max-width:36vw}#map{top:236px;left:12px;right:auto}#toast{top:352px}nav{flex-wrap:wrap}nav button{padding:8px 11px;min-height:42px}.head small{display:none}#tbl{bottom:calc(150px + 14vh);left:12px;top:auto}#tbr{bottom:calc(150px + 14vh);right:12px}}
-@media (max-height:480px){#toast{top:152px;font-size:14px}#trec{min-height:34px;font-size:14px;margin-top:6px}#task{width:250px;padding:7px 10px}#task h3{font-size:17px}#task p{font-size:13px;margin:1px 0 5px}#map{width:84px;height:84px}.head{padding:16px 20px 8px}.head small{display:none}#dash b{font-size:17px}#dash span{font-size:13px}}
+@media (max-height:480px){#top{max-width:calc(100vw - 286px)}#tip{top:62px;width:min(330px,38vw);font-size:14px;padding:6px 9px}#vlist{top:150px}#toast{top:152px;font-size:14px}#trec{min-height:34px;font-size:14px;margin-top:6px}#task{width:250px;padding:7px 10px}#task h3{font-size:17px}#task p{font-size:13px;margin:1px 0 5px}#map{width:84px;height:84px}.head{padding:16px 20px 8px}.head small{display:none}#dash b{font-size:17px}#dash span{font-size:13px}}
+@media (max-height:480px) and (max-width:760px){#top button{padding:0 9px;font-size:14px}.touch #dash{left:auto;right:120px;top:62px;bottom:auto;transform:none;gap:9px;padding:5px 9px}#dash b{font-size:15px}#tip{top:auto;bottom:172px}}
+@media (max-width:820px) and (orientation:portrait){#tip{top:auto;bottom:calc(320px + 14vh);width:92vw}#hud:has(#tip:not([hidden])) #map{display:none}#vlist{top:236px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -74,7 +78,8 @@ nav button[aria-selected=true]{background:var(--k);color:var(--y)}
 </div></main>
 <div id="hud" hidden>
   <div id="task" class="card" aria-live="polite"><small><span id="tn"></span><span id="tt"></span></small><h3 id="th"></h3><p id="td"></p><div class="bar"><i id="tb"></i></div><button id="trec" hidden></button></div>
-  <div id="top"><button data-b="fleet">Maszyny</button><button data-b="cam">Kamera</button><button data-b="ov">Pomiar</button><button data-b="menu">Menu</button></div>
+  <div id="tip" hidden><p id="tipt"></p><button id="tipx">Ukryj</button></div><div id="vlist"></div>
+  <div id="top"><button data-b="fleet">Maszyny</button><button data-b="cam">Kamera</button><button data-b="ov">Pomiar</button><button data-b="mic" id="mic" hidden>Mikrofon</button><button data-b="menu">Menu</button></div>
   <canvas id="map" width="192" height="192"></canvas>
   <div id="fleet" class="card" hidden></div>
   <div id="dash" class="card"></div><div id="help" class="card"></div><div id="x" hidden></div>
@@ -83,6 +88,6 @@ nav button[aria-selected=true]{background:var(--k);color:var(--y)}
   <div id="tpad" style="position:static" hidden><div class="stick" id="sl" style="position:absolute"><i></i></div><div class="stick" id="sr" style="position:absolute"><i></i></div><div id="tbl" style="position:absolute"></div><div id="tbr" style="position:absolute"></div></div>
 </div>
 <div id="ends" hidden></div>
-<script type="module" src="./js/gra.js?v=my5wbb4g"></script>
+<script type="module" src="./js/gra.js?v=my5zotzw"></script>
 </body>
 </html>
